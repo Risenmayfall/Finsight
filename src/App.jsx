@@ -3,6 +3,8 @@ import { usePrices } from "./hooks/usePrices";
 import { calculatePortfolio } from "./utils/portfolio";
 import PortfolioForm from "./components/PortfolioForm";
 import PortfolioTable from "./components/PortfolioTable";
+import AllocationChart from "./components/AllocationChart";
+import CostValueChart from "./components/CostValueChart";
 
 export default function App() {
   const [assets, setAssets] = useLocalStorage("finsight-assets", []);
@@ -25,6 +27,8 @@ export default function App() {
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
       <PortfolioTable rows={rows} onRemove={removeAsset} />
+      <AllocationChart rows={rows} />
+      <CostValueChart rows={rows} />
     </main>
   );
 }
