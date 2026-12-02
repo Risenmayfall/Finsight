@@ -5,6 +5,7 @@ import PortfolioForm from "./components/PortfolioForm";
 import PortfolioTable from "./components/PortfolioTable";
 import AllocationChart from "./components/AllocationChart";
 import CostValueChart from "./components/CostValueChart";
+import NewsFeed from "./components/NewsFeed";
 
 export default function App() {
   const [assets, setAssets] = useLocalStorage("finsight-assets", []);
@@ -29,6 +30,7 @@ export default function App() {
       <PortfolioTable rows={rows} onRemove={removeAsset} />
       <AllocationChart rows={rows} />
       <CostValueChart rows={rows} />
+      <NewsFeed />
     </main>
   );
 }
