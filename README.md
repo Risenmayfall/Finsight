@@ -1,16 +1,78 @@
-# React + Vite
+# FinSight
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Hayali yatırım portföyünü canlı piyasa verileriyle takip eden bir web uygulaması.
 
-Currently, two official plugins are available:
+**Canlı:** https://finsight-onzhn75ot-risen8.vercel.app/
+**Kod:** https://github.com/Risenmayfall/finsight
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Özellikler
 
-## React Compiler
+- Hisse, döviz ve altın içeren portföy oluşturma (tarayıcıda saklanır)
+- Canlı fiyatlarla toplam değer ve kâr/zarar hesabı
+- Portföy dağılımı (pasta) ve maliyet/değer karşılaştırması (çubuk) grafikleri
+- Varlık dağılımına dayalı basit risk skoru
+- Finans haberleri (İngilizce / Türkçe)
+- USD / TL görünümü
+- Açık / koyu tema
+- Mobil uyumlu arayüz
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Teknolojiler
 
-## Expanding the Oxlint configuration
+React (Vite), Recharts, Vercel serverless fonksiyonları, Twelve Data (fiyatlar), GNews (haberler)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Mimari
+
+API anahtarları tarayıcıya gitmesin diye fiyat ve haber istekleri `api/` klasöründeki
+serverless fonksiyonlar üzerinden yapılır. Bu fonksiyonlar yanıtları Vercel'in CDN'inde
+kısa süre saklar (fiyatlar 60 sn, haberler 15 dk). Bu, ücretsiz API limitlerini korur.
+
+```
+api/          Sunucu tarafı (anahtarlar burada kullanılır)
+src/
+  components/ Arayüz bileşenleri
+  hooks/      useLocalStorage, usePrices, useNews, useTheme
+  services/   Varlıkları API sembollerine çevirme
+  utils/      Portföy hesabı, risk skoru, para biçimlendirme
+```
+
+## Yerelde çalıştırma
+
+Node.js 22 LTS gerekir.
+
+```bash
+npm install
+npm install -g vercel
+```
+
+Proje köküne `.env.local` dosyası oluştur:
+
+```
+TWELVE_DATA_API_KEY=...
+GNEWS_API_KEY=...
+```
+
+Sonra `npm run dev` yerine şunu çalıştır (`/api` klasörü için gerekli):
+
+```bash
+vercel dev
+```
+
+## Tasarım kararları ve sınırlamalar
+
+- **Haber kaynağı:** Yönergede önerilen NewsAPI'nin ücretsiz planı yalnızca geliştirme
+  ortamında kullanılabiliyor, canlı yayın için ücretli plan gerekiyor. Bu yüzden GNews
+  kullanıldı. Ücretsiz planda haberler yaklaşık 12 saat gecikmeli geliyor.
+- **Fiyat limitleri:** Twelve Data ücretsiz planı dakikada 8 isteğe izin verir, bu yüzden
+  portföyde en fazla 7 farklı sembol (TL kuru dahil) güvenle çalışır.
+- **Altın:** XAU/USD paritesi üzerinden, ons fiyatıyla hesaplanır.
+- **Para birimi:** Alış fiyatı USD girilir. TL görünümü bugünkü kurla çevirir, alış
+  tarihindeki kuru bilmediği için TL cinsinden kâr/zarar yaklaşıktır.
+- **Risk skoru:** Varlık yoğunlaşması ve varlık türünün (hisse, altın, döviz) sabit risk
+  puanlarına dayanan basit bir hesaptır. Fiyat oynaklığını içermez.
+  Finansal tavsiye değildir.
+
+## Yol haritası
+
+- Firebase ile kullanıcı girişi ve portföyün bulutta saklanması
+- Geçmiş fiyatlara dayalı gerçek oynaklık ölçümü
+- Alış tarihindeki kurla TL kâr/zarar
