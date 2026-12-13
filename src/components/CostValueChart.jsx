@@ -14,7 +14,7 @@ export default function CostValueChart({ rows }) {
   if (data.length === 0) return null;
 
   return (
-  <section style={{ marginTop: 32 }}>
+  <section className="card">
     <h3>Maliyet ve güncel değer</h3>
     <div style={{ width: "100%", height: 300 }}>
       <ResponsiveContainer>

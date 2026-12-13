@@ -14,5 +14,5 @@ export function calculatePortfolio(assets, prices) {
   const totalValue = priced.reduce((sum, r) => sum + r.value, 0);
   const totalCost = priced.reduce((sum, r) => sum + r.cost, 0);
 
-  return { rows, totalValue, totalPnl: totalValue - totalCost };
+  return { rows, totalValue, totalCost, totalPnl: totalValue - totalCost };
 }

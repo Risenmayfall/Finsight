@@ -25,30 +25,32 @@ export default function PortfolioForm({ onAdd}) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <select value={type} onChange={(e) => setType(e.target.value)}>
-                <option value="stock">Hisse</option>
-                <option value="currency">Döviz</option>
-                <option value="gold">Altın</option>
-            </select>
-            <input
-                placeholder="Sembol (AAPL, USD, XAU)"
-                value={symbol}
-                onChange={(e) => setSymbol(e.target.value)}
-            />
-            <input
-                type="number"
-                placeholder="Miktar"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-            />
-            <input
-                type="number"
-                placeholder="Alış fiyatı"
-                value={buyPrice}
-                onChange={(e) => setBuyPrice(e.target.value)}
-            />
-            <button type="submit">Ekle</button>
+        <form className="form" onSubmit={handleSubmit}>
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+        <option value="stock">Hisse</option>
+        <option value="currency">Döviz</option>
+        <option value="gold">Altın</option>
+        </select>
+        <input
+        placeholder="Sembol (AAPL, EUR, XAU)"
+        value={symbol}
+        onChange={(e) => setSymbol(e.target.value)}
+        />
+        <input
+        type="number"
+        step="any"
+        placeholder="Miktar"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
+        />
+        <input
+        type="number"
+        step="any"
+        placeholder="Alış fiyatı (USD)"
+        value={buyPrice}
+        onChange={(e) => setBuyPrice(e.target.value)}
+        />
+        <button type="submit">Ekle</button>
         </form>
     );
 }
