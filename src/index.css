@@ -78,3 +78,29 @@ th { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
   .form { grid-template-columns: 1fr 1fr; }
   .form button { grid-column: 1 / -1; }
 }
+/* Açık tema */
+:root[data-theme="light"] {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --border: #dde0e8;
+  --text: #1a1d29;
+  --muted: #5d6475;
+  --accent: #2f6fe4;
+  --green: #12905f;
+  --red: #d6303f;
+  --amber: #b87400;
+  color-scheme: light;
+}
+
+/* Üst bar kontrolleri */
+.header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.segmented button { background: transparent; color: var(--muted); border-radius: 0; padding: 8px 14px; }
+.segmented button.active { background: var(--accent); color: #fff; }
+
+/* Recharts renkleri temaya bağlansın */
+.recharts-text { fill: var(--muted); }
+.recharts-cartesian-grid line { stroke: var(--border); }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--border); }
+.recharts-default-legend .recharts-legend-item-text { color: var(--text) !important; }

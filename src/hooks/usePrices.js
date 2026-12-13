@@ -7,7 +7,10 @@ export function usePrices(assets) {
   const [error, setError] = useState(null);
 
   // Tekrarsız, sıralı sembol listesi. Dizi yerine string yapıyoruz (aşağıda açıklıyorum)
-  const symbolKey = [...new Set(assets.map(toApiSymbol).filter(Boolean))].sort().join(",");
+  // Portföyde varlık varsa TL kurunu da (USD/TRY) her seferinde isteriz
+  const symbolSet = new Set(assets.map(toApiSymbol).filter(Boolean));
+  if (assets.length > 0) symbolSet.add("USD/TRY");
+  const symbolKey = [...symbolSet].sort().join(",");
 
   const refresh = useCallback(async () => {
     if (!symbolKey) return;

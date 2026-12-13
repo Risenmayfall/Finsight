@@ -1,11 +1,6 @@
 const TYPE_LABEL = { stock: "Hisse", currency: "Döviz", gold: "Altın" };
 
-const fmt = (n) =>
-  n == null
-    ? "-"
-    : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-export default function PortfolioTable({ rows, loading, onRemove }) {
+export default function PortfolioTable({ rows, loading, fmt, onRemove }) {
   if (rows.length === 0) {
     return <p className="muted">Portföyün şu an boş. Yukarıdan bir varlık ekle.</p>;
   }
@@ -18,9 +13,9 @@ export default function PortfolioTable({ rows, loading, onRemove }) {
             <th>Tür</th>
             <th>Sembol</th>
             <th className="num">Miktar</th>
-            <th className="num">Alış (USD)</th>
-            <th className="num">Güncel (USD)</th>
-            <th className="num">Değer (USD)</th>
+            <th className="num">Alış</th>
+            <th className="num">Güncel</th>
+            <th className="num">Değer</th>
             <th className="num">Kâr/Zarar</th>
             <th></th>
           </tr>
@@ -31,19 +26,19 @@ export default function PortfolioTable({ rows, loading, onRemove }) {
               <td>{TYPE_LABEL[r.type] ?? r.type}</td>
               <td>{r.symbol}</td>
               <td className="num">{r.amount}</td>
-              <td className="num">{fmt(r.buyPrice)}</td>
+              <td className="num">{fmt.money(r.buyPrice)}</td>
               <td className="num">
                 {r.price != null ? (
-                  fmt(r.price)
+                  fmt.money(r.price)
                 ) : loading ? (
                   "…"
                 ) : (
                   <span className="badge">Fiyat bulunamadı</span>
                 )}
               </td>
-              <td className="num">{fmt(r.value)}</td>
+              <td className="num">{fmt.money(r.value)}</td>
               <td className={`num ${r.pnl == null ? "" : r.pnl >= 0 ? "pos" : "neg"}`}>
-                {fmt(r.pnl)}
+                {fmt.money(r.pnl)}
               </td>
               <td>
                 <button className="danger" onClick={() => onRemove(r.id)}>Sil</button>
