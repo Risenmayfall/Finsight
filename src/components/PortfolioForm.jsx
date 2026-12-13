@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function PortfolioForm({ onAdd}) {
+export default function PortfolioForm({ onAdd, currency = "USD", rate = 1 }) {
     const [type, setType] = useState("stock");
     const [symbol, setSymbol] = useState("");
     const [amount, setAmount] = useState("");
@@ -15,7 +15,7 @@ export default function PortfolioForm({ onAdd}) {
             type,
             symbol: symbol.trim().toUpperCase(),
             amount: Number(amount),
-            buyPrice: Number(buyPrice),
+            buyPrice: Number(buyPrice) / rate, // girilen değeri USD'ye çevirip sakla
         });
 
         // Formu temizle
@@ -46,7 +46,7 @@ export default function PortfolioForm({ onAdd}) {
         <input
         type="number"
         step="any"
-        placeholder="Alış fiyatı (USD)"
+        placeholder={`Alış fiyatı (${currency === "TRY" ? "TL" : "USD"})`}
         value={buyPrice}
         onChange={(e) => setBuyPrice(e.target.value)}
         />

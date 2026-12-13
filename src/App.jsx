@@ -70,7 +70,11 @@ export default function App() {
 
       <section className="card">
         <h2>Varlık ekle</h2>
-        <PortfolioForm onAdd={addAsset} />
+        <PortfolioForm
+          onAdd={addAsset}
+          currency={showTry ? "TRY" : "USD"}
+          rate={showTry ? tryRate : 1}
+        />
       </section>
 
       <section className="summary">
