@@ -2,7 +2,7 @@
 
 Hayali yatırım portföyünü canlı piyasa verileriyle takip eden bir web uygulaması.
 
-**Canlı:** https://finsight-onzhn75ot-risen8.vercel.app/
+**Canlı:** https://finsight-jpiyvigf3-risen8.vercel.app/
 **Kod:** https://github.com/Risenmayfall/finsight
 
 ## Özellikler
